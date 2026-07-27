@@ -1,0 +1,16 @@
+/gh-media
+/node_modules/
+/.dev.vars
+/.env
+/.wrangler/
+/coverage/
+
+# Deployment-specific: bucket name, public origin, and any account identifiers.
+# Committed as wrangler.example.jsonc instead.
+/wrangler.jsonc
+
+# This copy is intentionally distributed for Claude even when a global ignore hides .claude.
+!.claude/
+!.claude/skills/
+!.claude/skills/github-media/
+!.claude/skills/github-media/SKILL.md

@@ -1,0 +1,33 @@
+// Template for the Worker deployment config. Copy to wrangler.jsonc, which is
+// gitignored, and fill in the values for your own Cloudflare account:
+//
+//   cp wrangler.example.jsonc wrangler.jsonc
+//
+// Nothing that identifies a deployment belongs in this file. Clients need only
+// the public endpoint and an API token, both distributed out of band.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gh-media",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-07-24",
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      // The bucket created with `wrangler r2 bucket create`.
+      "bucket_name": "gh-media"
+    }
+  ],
+  "vars": {
+    // The Worker's own public origin: a custom domain, or the
+    // https://<name>.<your-subdomain>.workers.dev URL that `deploy` prints.
+    "PUBLIC_BASE_URL": "https://media.example.com",
+    // 99 MiB, just under the 100 MB Cloudflare request body limit on Free and Pro.
+    // Uploads stream through the Worker, so a larger value would be rejected upstream.
+    "MAX_UPLOAD_BYTES": "103809024",
+    "UPLOAD_TTL_SECONDS": "300",
+    "UNREFERENCED_TTL_HOURS": "24"
+  },
+  "triggers": {
+    "crons": ["17 * * * *"]
+  }
+}

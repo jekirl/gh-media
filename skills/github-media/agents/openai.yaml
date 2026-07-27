@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Media"
+  short_description: "Attach public R2 media to GitHub threads"
+  default_prompt: "Use $github-media to attach this image to the current GitHub issue."
